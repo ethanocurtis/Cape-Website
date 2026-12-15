@@ -176,6 +176,7 @@
         "bedrock"
       ],
       "category": "Limited-time event · Minecraft Dungeons II launch",
+      "released": "2026-09-29",
       "texture": "7c418dfbd37412a55e9f1425c9807a591ad10cf71b1edb576a587be9114c277f",
       "wiki": "Aurora_Cape",
       "appearance": "A blue-orange-yellow gradient inspired by the sky of the Sift (the new dimension in Minecraft Dungeons II), dotted with small white stars. The elytra version has pointed edges with a pale white-and-green outline.",
@@ -255,6 +256,7 @@
         "bedrock"
       ],
       "category": "Limited-time event · Minecraft Dungeons crossover",
+      "released": "2026-09-29",
       "texture": "bb384a1079b9a6f2811520c7991b6e8150d02e5a96457e44509e30822f72f38e",
       "wiki": "Hero_Cape",
       "appearance": "Red cloth with a golden Redstone Monstrosity face and gold trim along the bottom. The elytra has an embroidered gold pattern in the same colors.",
@@ -316,6 +318,7 @@
         "bedrock"
       ],
       "category": "Limited-time promotion · Minecraft Dungeons II: The Humblers Awaken",
+      "released": "2026-12-01",
       "texture": "8ceca07cadf7ab8ece2cb9506f440ea3c69c28f6e0aec1c01b7c0e995ab40295",
       "wiki": "Snow_Golem_Cape",
       "appearance": "A snowy white cape with the face of a sheared snow golem on the upper half and two dark cyan buttons below it. On elytra it shows a smiling three-tiered snowman.",
@@ -371,6 +374,10 @@
         "bedrock"
       ],
       "category": "In-person event · Minecraft Experience: Villager Rescue",
+      "released": {
+        "bedrock": "2024-10-18",
+        "java": "2024-10-23"
+      },
       "texture": "7658c5025c77cfac7574aab3af94a46a8886e3b7722a895255fbf22ab8652434",
       "wiki": "Minecraft_Experience_Cape",
       "appearance": "A villager's face on a dark purple background. One half of the face is a zombie villager and the other half is a normal villager.",
@@ -490,6 +497,10 @@
         "bedrock"
       ],
       "category": "In-person event · Minecraft Experience: Moonlight Trail",
+      "released": {
+        "bedrock": "2026-05-15",
+        "java": "2026-05-27"
+      },
       "texture": "fe8a02dfe9e390e44ff33d69feef9d3943f76d3901015bbd50f0b67722d288bd",
       "wiki": "Moonlight_Trail_Cape",
       "appearance": "A diamond beacon pyramid shooting a beam into a dark-blue, starry night sky with a full moon.",
@@ -558,6 +569,7 @@
         "bedrock"
       ],
       "category": "Pre-order bonus · Minecraft Dungeons II",
+      "released": "2026-06-07",
       "texture": "24aafc451aa2cc34ddc7265211678585c0ef4da4d32edb75ecec1bd8b5408381",
       "wiki": "Twisted_Cape",
       "appearance": "The spinal column of the Twisted Warden. The elytra shows warden bones at the shoulders that fade into a sculk texture ending in hook-like curves.",
@@ -607,6 +619,10 @@
         "bedrock"
       ],
       "category": "Free for every player",
+      "released": {
+        "bedrock": "2020-06-23",
+        "java": "2025-05-08"
+      },
       "texture": "28de4a81688ad18b49e735a273e086c18f1e3966956123ccb574034c06f5d336",
       "wiki": "Pan_Cape",
       "always": true,

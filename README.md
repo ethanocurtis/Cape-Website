@@ -116,6 +116,7 @@ Each cape has:
   - `role: "earn"` sets when the cape can be earned. ISO UTC timestamps, or `dateOnly` dates read as US Central calendar days.
   - `role: "redeem"` sets the code redemption deadline.
 - `locations`: for in-person events. Dates are local to the venue. Use `tba` for cities without dates yet.
+- `released`: the date the cape first became available, shown as "Available since …" on the card. Use `"YYYY-MM-DD"`, or `{ "java": "…", "bedrock": "…" }` when the editions got it on different days.
 - `always: true`: for capes with no end date, such as the Pan Cape.
 - `steps`, `alerts`, `notes`, `editionNotes`, `links` (`kind`: `stream` / `redeem` / `tickets` / `info`).
 - `sources`: keys into the top-level `sources` map. The page numbers them automatically.

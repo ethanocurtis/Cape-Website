@@ -224,13 +224,21 @@
     }).join("") + "</ul>";
   }
 
+  // "released" is a YYYY-MM-DD date, or { java, bedrock } when the editions got the cape on different days.
+  function releasedText(cape, edition) {
+    var r = cape.released;
+    if (r && typeof r === "object") r = r[edition] || r.java || r.bedrock;
+    if (!r) return "";
+    return " · Available since " + esc(showTime(r, true));
+  }
+
   function fullCard(cape, st, now, edition) {
     var name = cape.names[edition] || cape.names.java;
     var otherName = edition === "java" ? cape.names.bedrock : cape.names.java;
     var h = '<article class="card" id="' + esc(edition + "-" + cape.id) + '">';
     h += '<div class="art" role="img" aria-label="' + esc(name) + ' texture" style="' + artStyle(cape.texture) + '"></div><div>';
     h += '<div class="title-row"><h3>' + esc(name) + "</h3>" + badge(st, now) + editionBadge(cape) + "</div>";
-    h += '<p class="cat">' + esc(cape.category);
+    h += '<p class="cat">' + esc(cape.category) + releasedText(cape, edition);
     if (otherName && otherName !== name) h += ' · called “' + esc(otherName) + "” on " + (edition === "java" ? "Bedrock" : "Java");
     h += "</p>";
     h += statusLine(st, now, cape);
@@ -256,7 +264,7 @@
     var h = '<article class="card compact" id="' + esc(edition + "-" + cape.id) + '">';
     h += '<div class="art" role="img" aria-label="' + esc(name) + ' texture" style="' + artStyle(cape.texture) + '"></div><div>';
     h += '<div class="title-row"><h3>' + esc(name) + "</h3>" + badge(st, now) + "</div>";
-    h += '<p class="cat">' + esc(cape.category) + "</p>";
+    h += '<p class="cat">' + esc(cape.category) + releasedText(cape, edition) + "</p>";
     h += statusLine(st, now, cape);
     h += '<p class="note">' + cape.steps.map(function (s) { return s; }).join(" ") + "</p>";
     (cape.alerts || []).forEach(function (a) { h += '<p class="alert-inline">⚠ ' + esc(a) + "</p>"; });

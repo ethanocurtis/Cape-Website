@@ -26,11 +26,11 @@ Today's date is in your environment. Check for **new capes** and **changes to tr
   - Day-only deadlines use `"dateOnly": true`. Add `"exclusiveEnd": true` for "before <date>".
   - Venue dates in `locations` are local calendar dates.
 - **New cape that can be earned now, or will be soon:**
-  - Add a full entry: `names` for both editions, `editions`, `category`, `texture` (wiki infobox `texture-id`), `wiki`, `appearance`, `windows` and/or `locations`, numbered `steps`, `editionNotes`, `alerts`, `notes`, `links` (streams, Twitch drops inventory, TikTok, redeem page, tickets), and `sources`.
+  - Add a full entry: `names` for both editions, `editions`, `category`, `released` (the date it first became available; use `{ "java", "bedrock" }` if the editions differ, and leave it out until it is actually available), `texture` (wiki infobox `texture-id`), `wiki`, `appearance`, `windows` and/or `locations`, numbered `steps`, `editionNotes`, `alerts`, `notes`, `links` (streams, Twitch drops inventory, TikTok, redeem page, tickets), and `sources`.
   - Every source key must exist in the top-level `sources` map. Add new ones with title, publisher, date and url.
   - Add the cape's wiki name to `reviewedWikiCapes`.
 - **New cape that is already closed, or was closed more than 2 months ago:** just add its wiki name to `reviewedWikiCapes`. Add a short entry only if it closed less than 2 months ago.
-- **Existing capes:** update dates, alerts (e.g. "Twitch codes ran out") and city lists when sources change. Remove alerts that are no longer true.
+- **Existing capes:** update dates, alerts (e.g. "Twitch codes ran out") and city lists when sources change. When an upcoming cape opens, add its `released` date. Remove alerts that are no longer true.
 - **Remove expired capes:** delete a cape's entry when all of these are true:
   - It isn't `always: true`.
   - None of its `earn` windows or `locations` are open, upcoming or `tba`.
