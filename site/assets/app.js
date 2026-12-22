@@ -275,10 +275,72 @@
     return h;
   }
 
-  function group(title, desc, html) {
+  function group(title, desc, html, id) {
     if (!html) return "";
-    return '<section class="group"><h2>' + esc(title) + "</h2>" + (desc ? '<p class="desc">' + esc(desc) + "</p>" : "") + html + "</section>";
+    return '<section class="group"' + (id ? ' id="' + id + '"' : "") + "><h2>" + esc(title) + "</h2>" +
+      (desc ? '<p class="desc">' + esc(desc) + "</p>" : "") + html + "</section>";
   }
+
+  // ---------- section jump bar ----------
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function barHeight() {
+    var bar = document.getElementById("sticky-bar");
+    var h = bar ? bar.offsetHeight : 0;
+    document.documentElement.style.setProperty("--bar-h", h + "px");
+    return h;
+  }
+
+  function renderJump(items) {
+    var nav = document.getElementById("jump");
+    nav.innerHTML = items.filter(function (x) { return x.count; }).map(function (x) {
+      return '<button type="button" data-target="' + x.id + '">' + esc(x.label) + ' <span class="n">' + x.count + "</span></button>";
+    }).join("") + (document.getElementById("sources-block") ? '<button type="button" data-target="sources-block">Sources</button>' : "");
+    barHeight();
+    markCurrent();
+  }
+
+  // Highlight the section that is under the bar.
+  function markCurrent() {
+    var buttons = document.querySelectorAll("#jump button");
+    var line = barHeight() + 48, current = null;
+    buttons.forEach(function (b) {
+      var el = document.getElementById(b.dataset.target);
+      if (el && el.getBoundingClientRect().top <= line) current = b;
+    });
+    if (!current && buttons.length) current = buttons[0];
+    buttons.forEach(function (b) { b.setAttribute("aria-current", b === current ? "true" : "false"); });
+    // On narrow screens the bar scrolls sideways: keep the highlighted button in view.
+    var nav = document.getElementById("jump");
+    if (current && nav.scrollWidth > nav.clientWidth) {
+      var l = current.offsetLeft - nav.offsetLeft, r = l + current.offsetWidth;
+      if (l < nav.scrollLeft) nav.scrollLeft = l - 8;
+      else if (r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = r - nav.clientWidth + 24;
+    }
+    var bar = document.getElementById("sticky-bar");
+    if (bar) bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 0 && window.scrollY > 0);
+  }
+
+  function scrollToId(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    barHeight();
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    return true;
+  }
+
+  document.getElementById("jump").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-target]");
+    if (b) scrollToId(b.dataset.target);
+  });
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; markCurrent(); });
+  }, { passive: true });
+  window.addEventListener("resize", barHeight);
 
   // ---------- main render ----------
 
@@ -309,17 +371,23 @@
     }
 
     var html = "";
-    html += group("Limited-time capes: available now", "Sorted by which ends first.", cards(live)) ||
-      group("Limited-time capes: available now", "", '<p class="empty">No limited-time capes are running right now.</p>');
-    html += group("Upcoming", "", cards(upcoming));
-    html += group("Always available", "", cards(always));
-    html += group("Recently closed", "You can no longer earn these capes. Each one disappears from this list 2 months after it closes.", cards(ended, true));
+    html += group("Limited-time capes: available now", "Sorted by which ends first.", cards(live), "sec-live") ||
+      group("Limited-time capes: available now", "", '<p class="empty">No limited-time capes are running right now.</p>', "sec-live");
+    html += group("Upcoming", "", cards(upcoming), "sec-upcoming");
+    html += group("Always available", "", cards(always), "sec-always");
+    html += group("Recently closed", "You can no longer earn these capes. Each one disappears from this list 2 months after it closes.", cards(ended, true), "sec-closed");
 
     document.getElementById("panel").innerHTML = html;
     document.getElementById("hidden-count").textContent =
       hidden ? hidden + " cape" + (hidden === 1 ? " is" : "s are") + " currently hidden for " + EDITIONS[edition] + "." : "";
 
     renderSources();
+    renderJump([
+      { id: "sec-live", label: "Available now", count: live.length },
+      { id: "sec-upcoming", label: "Upcoming", count: upcoming.length },
+      { id: "sec-always", label: "Always", count: always.length },
+      { id: "sec-closed", label: "Closed", count: ended.length }
+    ]);
   }
 
   function renderSources() {
@@ -480,9 +548,12 @@
     .then(function (res) {
       state.data = res[0];
       state.status = res[1];
+      // "#bedrock" opens a tab; "#bedrock-pounce" (the links in alerts) opens the tab and scrolls to that cape.
       var hash = location.hash.replace("#", "");
+      var ed = hash.split("-")[0];
       renderStatic();
-      setEdition(EDITIONS[hash] ? hash : "java", false);
+      setEdition(EDITIONS[ed] ? ed : "java", false);
+      if (hash.indexOf("-") > 0) requestAnimationFrame(function () { scrollToId(hash); });
       setInterval(tick, 30000);
     })
     .catch(function (err) {

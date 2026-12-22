@@ -24,10 +24,13 @@
   <main class="wrap">
     <div id="alerts"></div>
 
-    <nav class="tabs" role="tablist" aria-label="Edition">
-      <button role="tab" id="tab-java" aria-controls="panel" aria-selected="true" data-edition="java">Java Edition</button>
-      <button role="tab" id="tab-bedrock" aria-controls="panel" aria-selected="false" data-edition="bedrock">Bedrock Edition</button>
-    </nav>
+    <div class="sticky-bar" id="sticky-bar">
+      <nav class="tabs" role="tablist" aria-label="Edition">
+        <button role="tab" id="tab-java" aria-controls="panel" aria-selected="true" data-edition="java">Java Edition</button>
+        <button role="tab" id="tab-bedrock" aria-controls="panel" aria-selected="false" data-edition="bedrock">Bedrock Edition</button>
+      </nav>
+      <nav class="jump" id="jump" aria-label="Jump to section"></nav>
+    </div>
 
     <section id="panel" role="tabpanel" aria-live="polite"></section>
 

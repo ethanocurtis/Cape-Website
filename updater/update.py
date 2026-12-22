@@ -7,7 +7,8 @@ Standard library only. Each run:
   * reads the Minecraft.net news RSS feed and flags articles that mention capes,
   * reads the Minecraft Wiki "Cape" release table and reports capes that
     site/data/capes.json does not track yet,
-  * caches every tracked cape texture from textures.minecraft.net,
+  * caches every tracked cape texture from textures.minecraft.net, plus a
+    front-face image of each cape (textures/<hash>-front.png) for alert emails,
   * writes site/data/status.json, which the page uses for "last checked",
     the news list and new-cape banners.
 
@@ -30,6 +31,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zlib
 from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -149,6 +151,83 @@ def check_wiki(catalog, errors):
 
 # ---------------------------------------------------------------- textures
 
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
+FRONT_SCALE = 12  # the 10x16 front face becomes 120x192
+
+
+def png_decode(data):
+    """Decode an 8-bit, non-interlaced PNG (RGB, RGBA or palette) to (width, height, rows of RGBA tuples)."""
+    if data[:8] != PNG_SIG:
+        raise ValueError("not a PNG")
+    pos, idat, palette, trns = 8, b"", None, b""
+    while pos < len(data):
+        n = int.from_bytes(data[pos:pos + 4], "big")
+        kind, body = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + n]
+        pos += 12 + n
+        if kind == b"IHDR":
+            w, h = int.from_bytes(body[0:4], "big"), int.from_bytes(body[4:8], "big")
+            depth, ctype, interlace = body[8], body[9], body[12]
+        elif kind == b"PLTE":
+            palette = [tuple(body[i:i + 3]) for i in range(0, len(body), 3)]
+        elif kind == b"tRNS":
+            trns = body
+        elif kind == b"IDAT":
+            idat += body
+        elif kind == b"IEND":
+            break
+    if depth != 8 or interlace or ctype not in (2, 3, 6):
+        raise ValueError(f"unsupported PNG (depth {depth}, type {ctype}, interlace {interlace})")
+    bpp = {2: 3, 3: 1, 6: 4}[ctype]
+    raw = zlib.decompress(idat)
+    stride = w * bpp
+    prev = bytearray(stride)
+    rows = []
+    for y in range(h):
+        f = raw[y * (stride + 1)]
+        line = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            a = line[i - bpp] if i >= bpp else 0
+            b = prev[i]
+            c = prev[i - bpp] if i >= bpp else 0
+            if f == 1:
+                line[i] = (line[i] + a) & 255
+            elif f == 2:
+                line[i] = (line[i] + b) & 255
+            elif f == 3:
+                line[i] = (line[i] + (a + b) // 2) & 255
+            elif f == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        prev = line
+        if ctype == 6:
+            px = [tuple(line[i:i + 4]) for i in range(0, stride, 4)]
+        elif ctype == 2:
+            px = [tuple(line[i:i + 3]) + (255,) for i in range(0, stride, 3)]
+        else:
+            px = [palette[i] + ((trns[i] if i < len(trns) else 255),) for i in line]
+        rows.append(px)
+    return w, h, rows
+
+
+def png_encode(w, h, rows):
+    def chunk(kind, body):
+        return len(body).to_bytes(4, "big") + kind + body + zlib.crc32(kind + body).to_bytes(4, "big")
+    raw = b"".join(b"\x00" + bytes(v for px in row for v in px) for row in rows)
+    ihdr = w.to_bytes(4, "big") + h.to_bytes(4, "big") + bytes([8, 6, 0, 0, 0])
+    return PNG_SIG + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+
+
+def cape_front(png):
+    """The cape's front face (the same crop the site shows), scaled up with hard pixel edges, as PNG bytes."""
+    w, h, rows = png_decode(png)
+    u = w // 64 or 1  # texture pixels per cape-template unit (HD textures are larger)
+    face = [row[u:11 * u] for row in rows[u:17 * u]]
+    k = max(1, FRONT_SCALE // u)
+    big = [[px for px in row for _ in range(k)] for row in face for _ in range(k)]
+    return png_encode(len(big[0]), len(big), big)
+
+
 def cache_textures(capes, errors):
     os.makedirs(TEXTURE_DIR, exist_ok=True)
     got = 0
@@ -157,14 +236,18 @@ def cache_textures(capes, errors):
         if not tid or not re.fullmatch(r"[0-9a-f]{20,80}", tid):
             continue
         path = os.path.join(TEXTURE_DIR, tid + ".png")
-        if os.path.exists(path):
-            continue
+        front = os.path.join(TEXTURE_DIR, tid + "-front.png")
         try:
-            png = fetch(TEXTURE_URL + tid)
-            if png[:8] != b"\x89PNG\r\n\x1a\n":
-                raise ValueError("not a PNG")
-            atomic_write(path, png)
-            got += 1
+            if not os.path.exists(path):
+                png = fetch(TEXTURE_URL + tid)
+                if png[:8] != PNG_SIG:
+                    raise ValueError("not a PNG")
+                atomic_write(path, png)
+                got += 1
+            if not os.path.exists(front):
+                # Used as the picture in alert emails and Discord posts.
+                with open(path, "rb") as f:
+                    atomic_write(front, cape_front(f.read()))
         except Exception as e:  # noqa: BLE001
             errors.append(f"texture {c['id']}: {e}")
     log(f"textures: downloaded {got} new")

@@ -252,6 +252,14 @@ def cape_name(cape, editions):
     return cape["names"].get(ed) or cape["names"]["java"], ed
 
 
+def cape_image(cape):
+    """Public URL of the cape's front-face picture, which the updater writes next to the site's textures."""
+    tid = cape.get("texture") or ""
+    if not SITE_URL or not re.fullmatch(r"[0-9a-f]{20,80}", tid):
+        return None
+    return f"{SITE_URL}/textures/{tid}-front.png"
+
+
 def cape_url(cape, edition):
     return f"{SITE_URL}/#{edition}-{cape['id']}" if SITE_URL else None
 
@@ -371,15 +379,16 @@ def change_line(c, T):
 
 
 def describe(ev, editions, T):
-    """One alert as {title, lines, url, color, footer}. Lines may contain **bold**."""
+    """One alert as {title, lines, url, color, footer, image}. Lines may contain **bold**."""
     cape = ev["cape"]
     name, ed = cape_name(cape, editions)
     both = "java" in cape["editions"] and "bedrock" in cape["editions"]
     out = {"color": COLORS[ev["type"]], "url": cape_url(cape, ed), "lines": [],
-           "footer": "Java & Bedrock" if both else EDITION_NAMES[cape["editions"][0]]}
+           "footer": "Java & Bedrock" if both else EDITION_NAMES[cape["editions"][0]], "image": None}
 
     if ev["type"] == "new":
         st = ev["status"]
+        out["image"] = cape_image(cape)
         out["title"] = f"New cape: {name}"
         if cape.get("category"):
             out["lines"].append(cape["category"])
@@ -423,6 +432,8 @@ def discord_embed(ev, editions):
          "footer": {"text": f"{d['footer']} · Minecraft Cape Tracker"}}
     if d["url"]:
         e["url"] = d["url"]
+    if d["image"]:
+        e["thumbnail"] = {"url": d["image"]}
     return e
 
 
@@ -489,9 +500,12 @@ def bold_text(s):
 
 
 def email_html(heading, blocks, footer_html, button=None):
-    """blocks: list of (title, url, lines); button: optional (label, url). Inline styles only, as email clients need."""
+    """blocks: list of (title, url, lines) or (title, url, lines, image_url); button: optional (label, url).
+    Inline styles and a layout table only, as email clients need."""
     parts = []
-    for title, url, lines in blocks:
+    for block in blocks:
+        title, url, lines = block[:3]
+        image = block[3] if len(block) > 3 else None
         t = html.escape(title)
         if url:
             t = f'<a href="{html.escape(url)}" style="color:#3f7d2a;text-decoration:none">{t}</a>'
@@ -499,8 +513,17 @@ def email_html(heading, blocks, footer_html, button=None):
         if button:
             body += (f'<p style="margin:14px 0 2px"><a href="{html.escape(button[1])}" style="display:inline-block;background:#3f7d2a;'
                      f'color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600">{html.escape(button[0])}</a></p>')
+        inner = f'<h2 style="margin:0 0 6px;font-size:17px">{t}</h2>{body}'
+        if image:
+            pic = (f'<img src="{html.escape(image)}" width="60" height="96" alt="{html.escape(title)} picture" '
+                   f'style="display:block;width:60px;height:96px;border-radius:4px;image-rendering:pixelated">')
+            if url:
+                pic = f'<a href="{html.escape(url)}">{pic}</a>'
+            inner = (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">'
+                     f'<tr><td valign="top" style="padding:0 14px 0 0;width:60px">{pic}</td>'
+                     f'<td valign="top">{inner}</td></tr></table>')
         parts.append(f'<div style="border:1px solid #dedcd3;border-radius:10px;padding:14px 16px;margin:0 0 12px;background:#fff">'
-                     f'<h2 style="margin:0 0 6px;font-size:17px">{t}</h2>{body}</div>')
+                     f'{inner}</div>')
     return (f'<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f6f5f1;color:#1d1f1c;'
             f'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
             f'<div style="max-width:560px;margin:0 auto">'
@@ -558,13 +581,13 @@ def unsub_url(sub):
 
 
 def alert_email(sub, mine):
-    blocks = [(d["title"], d["url"], d["lines"]) for d in (describe(ev, sub["editions"], EmailTime) for ev in mine)]
+    blocks = [(d["title"], d["url"], d["lines"], d["image"]) for d in (describe(ev, sub["editions"], EmailTime) for ev in mine)]
     subject = blocks[0][0] if len(blocks) == 1 else "Cape alerts: " + " · ".join(b[0] for b in blocks)
     if len(subject) > 120:
         subject = subject[:117].rstrip() + "…"
     link = unsub_url(sub)
     text = "\n\n".join(
-        f"{title}\n" + "\n".join(bold_text(x) for x in lines) + (f"\n{url}" if url else "") for title, url, lines in blocks
+        f"{title}\n" + "\n".join(bold_text(x) for x in lines) + (f"\n{url}" if url else "") for title, url, lines, _ in blocks
     ) + f"\n\nTimes are US Central.\nYou signed up for cape alerts at {SITE_URL}.\nUnsubscribe: {link}\n"
     footer = (f'Times are US Central. You signed up for cape alerts at <a href="{html.escape(SITE_URL)}" style="color:#62665f">'
               f'{html.escape(SITE_URL.split("//")[-1])}</a>. To change what you get, sign up again with new choices. '

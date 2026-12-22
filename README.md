@@ -3,6 +3,7 @@
 A clean, single-page site that lists every Minecraft cape you can **still earn**.
 
 - **Java first, then Bedrock:** tabs for each edition, with each cape's edition-specific name and how to equip it.
+- **Quick navigation:** the edition tabs and a row of section buttons (Available now, Upcoming, Always, Closed, Sources) stay pinned at the top while you scroll.
 - **Event deep-dives:** step-by-step requirements, key dates, live countdowns, open and upcoming venue cities, and links to streams, tickets and code redemption.
 - **All times in US Central:** shown as CST or CDT, whichever is in effect.
 - **Auto-filtering:** a cape moves to *Recently closed* when it ends. It disappears 2 months after closing. Status is calculated from the dates in the data each time the page loads, so it is always current.
@@ -72,7 +73,7 @@ Visitors click **Get alerts**, then either paste a Discord channel webhook URL o
 
 | Alert | When it's sent |
 |-------|----------------|
-| New cape | A cape that can be earned now or soon is added to `capes.json`. |
+| New cape | A cape that can be earned now or soon is added to `capes.json`. Includes a picture of the cape. |
 | Cape opens | An earn window starts, or a Minecraft Experience city opens. |
 | Ending soon | About 24 hours before a cape can no longer be earned, or before a code-redemption deadline. |
 | Dates changed | A date moves, a venue city is added, or a new warning (e.g. "codes ran out") is posted. |
@@ -84,6 +85,7 @@ They can also pick Java, Bedrock or both.
 
 - The notifier re-reads `capes.json` every 5 minutes, so alerts go out shortly after the Pi pulls the daily update. On its first start it only records the current state and sends nothing.
 - Discord timestamps show in each reader's own time zone.
+- New-cape alerts show the cape's front face. The updater makes these pictures (`site/textures/<hash>-front.png`) when it caches textures, and alerts link to them through `SITE_URL`, so the site must be reachable at that address for the picture to load.
 - Set `SITE_URL` in `.env` to your public address so alerts link to the cape on the site.
 - Subscriptions are stored in the `notifier-data` Docker volume, not in the repo or under `site/`, because webhook URLs let anyone post to that channel and email addresses are personal data.
 - Limits: 10 API requests a minute per visitor (nginx), 5 new sign-ups a day per IP, one confirmation email per address every 10 minutes, 2,000 webhooks (`MAX_SUBSCRIPTIONS`) and 5,000 email subscribers (`MAX_EMAIL_SUBSCRIBERS`).
