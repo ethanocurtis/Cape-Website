@@ -48,7 +48,10 @@
     "Aurora Cape",
     "Hero Cape",
     "Twisted Cape",
-    "Snow Golem Cape"
+    "Snow Golem Cape",
+    "Pounce Cape",
+    "Cold Shoulder Cape",
+    "Winter Wings Cape"
   ],
   "sources": {
     "mcnet-mcd2": {
@@ -162,6 +165,32 @@
       "title": "Snow Golem Cape",
       "publisher": "Minecraft Wiki",
       "url": "https://minecraft.wiki/w/Snow_Golem_Cape"
+    },
+    "mcnet-snowball": {
+      "title": "Join the Snowball Showdown",
+      "publisher": "Minecraft.net",
+      "date": "2026-12-21",
+      "url": "https://www.minecraft.net/en-us/article/snowball-showdown"
+    },
+    "wiki-snowball-showdown": {
+      "title": "Snowball Showdown",
+      "publisher": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Snowball_Showdown"
+    },
+    "wiki-pounce": {
+      "title": "Pounce Cape",
+      "publisher": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Pounce_Cape"
+    },
+    "wiki-cold-shoulder": {
+      "title": "Cold Shoulder Cape",
+      "publisher": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Cold_Shoulder_Cape"
+    },
+    "wiki-winter-wings": {
+      "title": "Winter Wings Cape",
+      "publisher": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Winter_Wings_Cape"
     }
   },
   "capes": [
@@ -641,6 +670,165 @@
       "sources": [
         "wiki-pan",
         "wiki-cape"
+      ]
+    },
+    {
+      "id": "pounce",
+      "names": {
+        "java": "Pounce Cape",
+        "bedrock": "Pounce Cape"
+      },
+      "editions": [
+        "java",
+        "bedrock"
+      ],
+      "category": "Limited-time event · Snowball Showdown (Bedrock event server)",
+      "texture": "68132f1cd400305b4f8e96657cafb8b3449aefd22cb543061a9854c80a9b51e0",
+      "wiki": "Pounce_Cape",
+      "appearance": "A snow fox standing on snow against a red-orange background, surrounded by snowflakes.",
+      "windows": [
+        {
+          "role": "earn",
+          "label": "Snowball Showdown event",
+          "start": "2026-12-26",
+          "end": "2027-01-02",
+          "dateOnly": true
+        }
+      ],
+      "steps": [
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> between <b>December 26, 2026</b> and <b>January 2, 2027</b>. It's listed on the start screen.",
+        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch teams later.",
+        "Complete the <b>Daily Icebreakers</b> challenges. They get harder each day, and three capes unlock as you complete them.",
+        "The cape also works on <b>Java Edition</b> with the same Microsoft account."
+      ],
+      "editionNotes": {
+        "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
+        "bedrock": "Equip it from Dressing Room → Capes."
+      },
+      "alerts": [],
+      "notes": [
+        "Mojang hasn't said which Daily Icebreaker unlocks which cape, or the exact start and end times (TBA).",
+        "Members of the winning team get an extra winner's cape. That cape hasn't been revealed yet.",
+        "Watch Time Quests on Twitch and TikTok also give rewards. Mojang hasn't said whether any of them are capes. Terms are \"coming soon\".",
+        "Console players may need a platform online subscription to join the server."
+      ],
+      "links": [
+        {
+          "kind": "info",
+          "label": "Official article: Join the Snowball Showdown",
+          "url": "https://www.minecraft.net/en-us/article/snowball-showdown"
+        }
+      ],
+      "sources": [
+        "mcnet-snowball",
+        "wiki-pounce",
+        "wiki-snowball-showdown"
+      ]
+    },
+    {
+      "id": "cold-shoulder",
+      "names": {
+        "java": "Cold Shoulder Cape",
+        "bedrock": "Cold Shoulder Cape"
+      },
+      "editions": [
+        "java",
+        "bedrock"
+      ],
+      "category": "Limited-time event · Snowball Showdown (Bedrock event server)",
+      "texture": "55032453be4d78f15d16b12c39147fbf904a25c026e977173eb16d095d81eb9b",
+      "wiki": "Cold_Shoulder_Cape",
+      "appearance": "A frostbite on a dark green background, with icicles hanging from the top corner.",
+      "windows": [
+        {
+          "role": "earn",
+          "label": "Snowball Showdown event",
+          "start": "2026-12-26",
+          "end": "2027-01-02",
+          "dateOnly": true
+        }
+      ],
+      "steps": [
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> between <b>December 26, 2026</b> and <b>January 2, 2027</b>. It's listed on the start screen.",
+        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch teams later.",
+        "Complete the <b>Daily Icebreakers</b> challenges. They get harder each day, and three capes unlock as you complete them.",
+        "The cape also works on <b>Java Edition</b> with the same Microsoft account."
+      ],
+      "editionNotes": {
+        "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
+        "bedrock": "Equip it from Dressing Room → Capes."
+      },
+      "alerts": [],
+      "notes": [
+        "Mojang hasn't said which Daily Icebreaker unlocks which cape, or the exact start and end times (TBA).",
+        "Members of the winning team get an extra winner's cape. That cape hasn't been revealed yet.",
+        "Watch Time Quests on Twitch and TikTok also give rewards. Mojang hasn't said whether any of them are capes. Terms are \"coming soon\".",
+        "Console players may need a platform online subscription to join the server."
+      ],
+      "links": [
+        {
+          "kind": "info",
+          "label": "Official article: Join the Snowball Showdown",
+          "url": "https://www.minecraft.net/en-us/article/snowball-showdown"
+        }
+      ],
+      "sources": [
+        "mcnet-snowball",
+        "wiki-cold-shoulder",
+        "wiki-snowball-showdown"
+      ]
+    },
+    {
+      "id": "winter-wings",
+      "names": {
+        "java": "Winter Wings Cape",
+        "bedrock": "Winter Wings Cape"
+      },
+      "editions": [
+        "java",
+        "bedrock"
+      ],
+      "category": "Limited-time event · Snowball Showdown (Bedrock event server)",
+      "texture": "1c4803aeca9de2a7a493a400313d084db932e2a5f512461cbc2e5586850b55a0",
+      "wiki": "Winter_Wings_Cape",
+      "appearance": "An allay on a snowy blue background, surrounded by snowflakes.",
+      "windows": [
+        {
+          "role": "earn",
+          "label": "Snowball Showdown event",
+          "start": "2026-12-26",
+          "end": "2027-01-02",
+          "dateOnly": true
+        }
+      ],
+      "steps": [
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> between <b>December 26, 2026</b> and <b>January 2, 2027</b>. It's listed on the start screen.",
+        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch teams later.",
+        "Complete the <b>Daily Icebreakers</b> challenges. They get harder each day, and three capes unlock as you complete them.",
+        "The cape also works on <b>Java Edition</b> with the same Microsoft account."
+      ],
+      "editionNotes": {
+        "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
+        "bedrock": "Equip it from Dressing Room → Capes."
+      },
+      "alerts": [],
+      "notes": [
+        "Mojang hasn't said which Daily Icebreaker unlocks which cape, or the exact start and end times (TBA).",
+        "Members of the winning team get an extra winner's cape. That cape hasn't been revealed yet.",
+        "Watch Time Quests on Twitch and TikTok also give rewards. Mojang hasn't said whether any of them are capes. Terms are \"coming soon\".",
+        "Console players may need a platform online subscription to join the server."
+      ],
+      "links": [
+        {
+          "kind": "info",
+          "label": "Official article: Join the Snowball Showdown",
+          "url": "https://www.minecraft.net/en-us/article/snowball-showdown"
+        }
+      ],
+      "sources": [
+        "mcnet-snowball",
+        "wiki-winter-wings",
+        "wiki-snowball-showdown"
       ]
     }
   ],
