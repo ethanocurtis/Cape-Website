@@ -51,7 +51,8 @@
     "Snow Golem Cape",
     "Pounce Cape",
     "Cold Shoulder Cape",
-    "Winter Wings Cape"
+    "Winter Wings Cape",
+    "Avalanche Cape"
   ],
   "sources": {
     "mcnet-mcd2": {
@@ -167,7 +168,7 @@
       "url": "https://minecraft.wiki/w/Snow_Golem_Cape"
     },
     "mcnet-snowball": {
-      "title": "Join the Snowball Showdown",
+      "title": "Join the Snowball Showdown (updated Dec 23 with cape terms)",
       "publisher": "Minecraft.net",
       "date": "2026-12-21",
       "url": "https://www.minecraft.net/en-us/article/snowball-showdown"
@@ -192,11 +193,10 @@
       "publisher": "Minecraft Wiki",
       "url": "https://minecraft.wiki/w/Winter_Wings_Cape"
     },
-    "soul-studios-capes": {
-      "title": "All 3 team capes can be earned regardless of team (post on X)",
-      "publisher": "Soul Studios",
-      "date": "2026-12-22",
-      "url": "https://x.com/soulsoftwareinc/status/2135473745246761201"
+    "wiki-avalanche": {
+      "title": "Avalanche Cape",
+      "publisher": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Avalanche_Cape"
     }
   },
   "capes": [
@@ -696,16 +696,15 @@
         {
           "role": "earn",
           "label": "Snowball Showdown event",
-          "start": "2026-12-26",
-          "end": "2027-01-02",
-          "dateOnly": true
+          "start": "2026-12-26T18:00:00Z",
+          "end": "2027-01-03T07:59:00Z"
         }
       ],
       "steps": [
-        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> between <b>December 26, 2026</b> and <b>January 2, 2027</b>. It's listed on the start screen.",
-        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch teams later, but your team doesn't limit which of the three capes you can earn.",
-        "Complete the <b>Daily Icebreakers</b> challenges. They get harder each day, and three capes unlock as you complete them.",
-        "The cape also works on <b>Java Edition</b> with the same Microsoft account."
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b>. It's listed on the start screen and runs from <b>Dec 26, 2026 at 10 AM PT</b> to <b>Jan 2, 2027 at 11:59 PM PT</b>.",
+        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch later, but you can win <b>all three</b> team capes on any team.",
+        "Complete the <b>Daily Icebreakers</b> (your team's daily activities, tracked in game) on <b>each of the 8 days</b> of the event. The three team capes unlock as you complete them.",
+        "Capes are added to your Microsoft account automatically, with no code, on or about <b>January 3, 2027</b>. They also show up on <b>Java Edition</b> when you sign in with the same account."
       ],
       "editionNotes": {
         "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
@@ -713,10 +712,10 @@
       },
       "alerts": [],
       "notes": [
-        "This is the Frosty Foxes team cape. The event's developer, Soul Studios, confirmed that all three team capes can be earned whichever team you pick.",
-        "Mojang hasn't said which Daily Icebreaker unlocks which cape, or the exact start and end times (TBA).",
-        "Members of the winning team get an extra cape exclusive to that team. It hasn't been revealed yet.",
-        "Watch Time Quests on Twitch and TikTok also give rewards. Mojang hasn't said whether any of them are capes. Terms are \"coming soon\".",
+        "This is the Frosty Foxes team cape.",
+        "Members of the winning team, and anyone who completes all 56 Icebreakers, also get the Avalanche Cape.",
+        "If a cape hasn't appeared by January 15, 2027, contact Minecraft Support by February 15, 2027.",
+        "Watch Time Quests on Twitch and TikTok give extra cosmetic rewards. Mojang doesn't list capes among them.",
         "Console players may need a platform online subscription to join the server."
       ],
       "links": [
@@ -728,7 +727,6 @@
       ],
       "sources": [
         "mcnet-snowball",
-        "soul-studios-capes",
         "wiki-pounce",
         "wiki-snowball-showdown"
       ]
@@ -751,16 +749,15 @@
         {
           "role": "earn",
           "label": "Snowball Showdown event",
-          "start": "2026-12-26",
-          "end": "2027-01-02",
-          "dateOnly": true
+          "start": "2026-12-26T18:00:00Z",
+          "end": "2027-01-03T07:59:00Z"
         }
       ],
       "steps": [
-        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> between <b>December 26, 2026</b> and <b>January 2, 2027</b>. It's listed on the start screen.",
-        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch teams later, but your team doesn't limit which of the three capes you can earn.",
-        "Complete the <b>Daily Icebreakers</b> challenges. They get harder each day, and three capes unlock as you complete them.",
-        "The cape also works on <b>Java Edition</b> with the same Microsoft account."
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b>. It's listed on the start screen and runs from <b>Dec 26, 2026 at 10 AM PT</b> to <b>Jan 2, 2027 at 11:59 PM PT</b>.",
+        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch later, but you can win <b>all three</b> team capes on any team.",
+        "Complete the <b>Daily Icebreakers</b> (your team's daily activities, tracked in game) on <b>each of the 8 days</b> of the event. The three team capes unlock as you complete them.",
+        "Capes are added to your Microsoft account automatically, with no code, on or about <b>January 3, 2027</b>. They also show up on <b>Java Edition</b> when you sign in with the same account."
       ],
       "editionNotes": {
         "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
@@ -768,10 +765,10 @@
       },
       "alerts": [],
       "notes": [
-        "This is the Frozen Frostbites team cape. The event's developer, Soul Studios, confirmed that all three team capes can be earned whichever team you pick.",
-        "Mojang hasn't said which Daily Icebreaker unlocks which cape, or the exact start and end times (TBA).",
-        "Members of the winning team get an extra cape exclusive to that team. It hasn't been revealed yet.",
-        "Watch Time Quests on Twitch and TikTok also give rewards. Mojang hasn't said whether any of them are capes. Terms are \"coming soon\".",
+        "This is the Frozen Frostbites team cape.",
+        "Members of the winning team, and anyone who completes all 56 Icebreakers, also get the Avalanche Cape.",
+        "If a cape hasn't appeared by January 15, 2027, contact Minecraft Support by February 15, 2027.",
+        "Watch Time Quests on Twitch and TikTok give extra cosmetic rewards. Mojang doesn't list capes among them.",
         "Console players may need a platform online subscription to join the server."
       ],
       "links": [
@@ -783,7 +780,6 @@
       ],
       "sources": [
         "mcnet-snowball",
-        "soul-studios-capes",
         "wiki-cold-shoulder",
         "wiki-snowball-showdown"
       ]
@@ -806,16 +802,15 @@
         {
           "role": "earn",
           "label": "Snowball Showdown event",
-          "start": "2026-12-26",
-          "end": "2027-01-02",
-          "dateOnly": true
+          "start": "2026-12-26T18:00:00Z",
+          "end": "2027-01-03T07:59:00Z"
         }
       ],
       "steps": [
-        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> between <b>December 26, 2026</b> and <b>January 2, 2027</b>. It's listed on the start screen.",
-        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch teams later, but your team doesn't limit which of the three capes you can earn.",
-        "Complete the <b>Daily Icebreakers</b> challenges. They get harder each day, and three capes unlock as you complete them.",
-        "The cape also works on <b>Java Edition</b> with the same Microsoft account."
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b>. It's listed on the start screen and runs from <b>Dec 26, 2026 at 10 AM PT</b> to <b>Jan 2, 2027 at 11:59 PM PT</b>.",
+        "Pick a team: Arctic Allays, Frosty Foxes or Frozen Frostbites. You can't switch later, but you can win <b>all three</b> team capes on any team.",
+        "Complete the <b>Daily Icebreakers</b> (your team's daily activities, tracked in game) on <b>each of the 8 days</b> of the event. The three team capes unlock as you complete them.",
+        "Capes are added to your Microsoft account automatically, with no code, on or about <b>January 3, 2027</b>. They also show up on <b>Java Edition</b> when you sign in with the same account."
       ],
       "editionNotes": {
         "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
@@ -823,10 +818,10 @@
       },
       "alerts": [],
       "notes": [
-        "This is the Arctic Allays team cape. The event's developer, Soul Studios, confirmed that all three team capes can be earned whichever team you pick.",
-        "Mojang hasn't said which Daily Icebreaker unlocks which cape, or the exact start and end times (TBA).",
-        "Members of the winning team get an extra cape exclusive to that team. It hasn't been revealed yet.",
-        "Watch Time Quests on Twitch and TikTok also give rewards. Mojang hasn't said whether any of them are capes. Terms are \"coming soon\".",
+        "This is the Arctic Allays team cape.",
+        "Members of the winning team, and anyone who completes all 56 Icebreakers, also get the Avalanche Cape.",
+        "If a cape hasn't appeared by January 15, 2027, contact Minecraft Support by February 15, 2027.",
+        "Watch Time Quests on Twitch and TikTok give extra cosmetic rewards. Mojang doesn't list capes among them.",
         "Console players may need a platform online subscription to join the server."
       ],
       "links": [
@@ -838,8 +833,57 @@
       ],
       "sources": [
         "mcnet-snowball",
-        "soul-studios-capes",
         "wiki-winter-wings",
+        "wiki-snowball-showdown"
+      ]
+    },
+    {
+      "id": "avalanche",
+      "names": {
+        "java": "Avalanche Cape",
+        "bedrock": "Avalanche Cape"
+      },
+      "editions": [
+        "java",
+        "bedrock"
+      ],
+      "category": "Limited-time event · Snowball Showdown (Bedrock event server) · Champions cape",
+      "texture": "",
+      "wiki": "Avalanche_Cape",
+      "appearance": "Not revealed yet.",
+      "windows": [
+        {
+          "role": "earn",
+          "label": "Snowball Showdown event",
+          "start": "2026-12-26T18:00:00Z",
+          "end": "2027-01-03T07:59:00Z"
+        }
+      ],
+      "steps": [
+        "Join the <b>Snowball Showdown</b> server in <b>Minecraft: Bedrock Edition</b> (Dec 26, 2026 at 10 AM PT to Jan 2, 2027 at 11:59 PM PT) and pick a team.",
+        "Either be on the <b>winning team</b> and complete your team's daily activities on all 8 days, or complete <b>all 56 Daily Icebreakers</b>, whichever team you're on.",
+        "Capes are added to your Microsoft account automatically, with no code, on or about <b>January 3, 2027</b>. They also show up on <b>Java Edition</b> when you sign in with the same account."
+      ],
+      "editionNotes": {
+        "java": "You have to play on Bedrock to earn it. Then equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile.",
+        "bedrock": "Equip it from Dressing Room → Capes."
+      },
+      "alerts": [],
+      "notes": [
+        "Mojang's terms call this the \"Champions Cape\". The winning team will be announced on Minecraft.net once scoring is final.",
+        "The cape's design hasn't been revealed yet.",
+        "If it hasn't appeared by January 15, 2027, contact Minecraft Support by February 15, 2027."
+      ],
+      "links": [
+        {
+          "kind": "info",
+          "label": "Official article: Join the Snowball Showdown",
+          "url": "https://www.minecraft.net/en-us/article/snowball-showdown"
+        }
+      ],
+      "sources": [
+        "mcnet-snowball",
+        "wiki-avalanche",
         "wiki-snowball-showdown"
       ]
     }
