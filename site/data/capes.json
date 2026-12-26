@@ -197,6 +197,12 @@
       "title": "Avalanche Cape",
       "publisher": "Minecraft Wiki",
       "url": "https://minecraft.wiki/w/Avalanche_Cape"
+    },
+    "x-minecraft-avalanche": {
+      "title": "Avalanche Cape design reveal (post on X)",
+      "publisher": "@Minecraft",
+      "date": "2026-12-25",
+      "url": "https://x.com/Minecraft/status/2136522888329208161"
     }
   },
   "capes": [
@@ -850,7 +856,7 @@
       "category": "Limited-time event · Snowball Showdown (Bedrock event server) · Champions cape",
       "texture": "",
       "wiki": "Avalanche_Cape",
-      "appearance": "Not revealed yet.",
+      "appearance": "An orange and gold cape with a large crown in the middle, surrounded by snowflakes and an icy blue border.",
       "windows": [
         {
           "role": "earn",
@@ -871,7 +877,6 @@
       "alerts": [],
       "notes": [
         "Mojang's terms call this the \"Champions Cape\". The winning team will be announced on Minecraft.net once scoring is final.",
-        "The cape's design hasn't been revealed yet.",
         "If it hasn't appeared by January 15, 2027, contact Minecraft Support by February 15, 2027."
       ],
       "links": [
@@ -883,6 +888,7 @@
       ],
       "sources": [
         "mcnet-snowball",
+        "x-minecraft-avalanche",
         "wiki-avalanche",
         "wiki-snowball-showdown"
       ]
