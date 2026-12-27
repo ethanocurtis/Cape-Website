@@ -695,6 +695,7 @@
         "bedrock"
       ],
       "category": "Limited-time event · Snowball Showdown (Bedrock event server) · Frosty Foxes team cape",
+      "released": "2026-12-26",
       "texture": "68132f1cd400305b4f8e96657cafb8b3449aefd22cb543061a9854c80a9b51e0",
       "wiki": "Pounce_Cape",
       "appearance": "A snow fox standing on snow against a red-orange background, surrounded by snowflakes.",
@@ -748,6 +749,7 @@
         "bedrock"
       ],
       "category": "Limited-time event · Snowball Showdown (Bedrock event server) · Frozen Frostbites team cape",
+      "released": "2026-12-26",
       "texture": "55032453be4d78f15d16b12c39147fbf904a25c026e977173eb16d095d81eb9b",
       "wiki": "Cold_Shoulder_Cape",
       "appearance": "A baby frostbite on a dark green background, with decorations in the top corners.",
@@ -801,6 +803,7 @@
         "bedrock"
       ],
       "category": "Limited-time event · Snowball Showdown (Bedrock event server) · Arctic Allays team cape",
+      "released": "2026-12-26",
       "texture": "1c4803aeca9de2a7a493a400313d084db932e2a5f512461cbc2e5586850b55a0",
       "wiki": "Winter_Wings_Cape",
       "appearance": "An allay on a snowy blue background, surrounded by snowflakes.",
@@ -854,7 +857,8 @@
         "bedrock"
       ],
       "category": "Limited-time event · Snowball Showdown (Bedrock event server) · Champions cape",
-      "texture": "",
+      "released": "2026-12-26",
+      "texture": "c275a6908ba69d659dbe4bfbb238d976b49f466c5147942a14c1b11e3360f77a",
       "wiki": "Avalanche_Cape",
       "appearance": "An orange and gold cape with a large crown in the middle, surrounded by snowflakes and an icy blue border.",
       "windows": [
