@@ -61,21 +61,10 @@
       "date": "2026-08-27 (updated 2026-09-29)",
       "url": "https://www.minecraft.net/en-us/article/minecraft-dungeons-ii-capes-promos"
     },
-    "mcnet-redeem": {
-      "title": "Redeem Minecraft Codes, Gift Cards, and Prepaid Cards",
-      "publisher": "Minecraft.net",
-      "url": "https://www.minecraft.net/en-us/redeem"
-    },
     "mcnet-exp-terms": {
       "title": "Experience Mod – Minecraft Experience Promotion Terms and Conditions",
       "publisher": "Minecraft Help Center",
       "url": "https://help.minecraft.net/hc/en-us/articles/31114589569805-Experience-Mod-Minecraft-Experience-Promotion-Terms-and-Conditions"
-    },
-    "x-aurora": {
-      "title": "@Minecraft: Aurora Cape announcement",
-      "publisher": "X (Twitter)",
-      "date": "2026-09-28",
-      "url": "https://x.com/Minecraft/status/2104619064916345197"
     },
     "bsky-refund": {
       "title": "Marc Watson (Mojang): refunding Dungeons II revokes its capes",
@@ -98,20 +87,10 @@
       "publisher": "Minecraft Wiki",
       "url": "https://minecraft.wiki/w/Cape"
     },
-    "wiki-aurora": {
-      "title": "Aurora Cape",
-      "publisher": "Minecraft Wiki",
-      "url": "https://minecraft.wiki/w/Aurora_Cape"
-    },
     "wiki-hero": {
       "title": "Hero Cape",
       "publisher": "Minecraft Wiki",
       "url": "https://minecraft.wiki/w/Hero_Cape"
-    },
-    "wiki-twisted": {
-      "title": "Twisted Cape",
-      "publisher": "Minecraft Wiki",
-      "url": "https://minecraft.wiki/w/Twisted_Cape"
     },
     "wiki-experience-cape": {
       "title": "Minecraft Experience Cape",
@@ -206,86 +185,6 @@
     }
   },
   "capes": [
-    {
-      "id": "aurora",
-      "names": {
-        "java": "Aurora Cape",
-        "bedrock": "Aurora Cape"
-      },
-      "editions": [
-        "java",
-        "bedrock"
-      ],
-      "category": "Limited-time event · Minecraft Dungeons II launch",
-      "released": "2026-09-29",
-      "texture": "7c418dfbd37412a55e9f1425c9807a591ad10cf71b1edb576a587be9114c277f",
-      "wiki": "Aurora_Cape",
-      "appearance": "A blue-orange-yellow gradient inspired by the sky of the Sift (the new dimension in Minecraft Dungeons II), dotted with small white stars. The elytra version has pointed edges with a pale white-and-green outline.",
-      "windows": [
-        {
-          "role": "earn",
-          "label": "Watch-time promotion",
-          "start": "2026-09-29T16:00:00Z",
-          "end": "2026-10-15T06:59:00Z"
-        },
-        {
-          "role": "redeem",
-          "label": "Redeem your code by",
-          "end": "2026-10-31",
-          "dateOnly": true
-        }
-      ],
-      "steps": [
-        "Pick <b>one</b> platform. On <b>Twitch</b>, link your Twitch account and watch any rewards-enabled stream in the <i>Minecraft Dungeons II</i> category for <b>15 minutes</b>. On <b>TikTok</b> (mobile app only), watch any <i>Minecraft Dungeons II</i> live stream with Game Rewards enabled for <b>3 minutes</b>.",
-        "Watch time only counts while the stream is live.",
-        "Your 5×5 code shows up in your <b>Twitch Drops inventory</b> or in your <b>TikTok notifications</b>.",
-        "Redeem the code at <a href=\"https://www.minecraft.net/en-us/redeem\" target=\"_blank\" rel=\"noopener\">minecraft.net/redeem</a> with the Microsoft account you play Minecraft on. The cape unlocks on both Java and Bedrock.",
-        "You can redeem one Aurora Cape code per person or Microsoft account. Codes are limited (\"supplies are limited\")."
-      ],
-      "editionNotes": {
-        "java": "Equip it in the Minecraft Launcher (Skins tab) or on your minecraft.net profile. If it doesn't show up on Java, log into Bedrock once with the same account.",
-        "bedrock": "Equip it from Dressing Room → Capes in the Character Creator."
-      },
-      "alerts": [
-        "Twitch support reported on Oct 2, 2026 that its Aurora codes are used up. TikTok is the safest way to earn the cape now."
-      ],
-      "notes": [
-        "The Aurora Cape is a Minecraft (Java & Bedrock) cape only. It does not appear in Minecraft Dungeons II itself."
-      ],
-      "links": [
-        {
-          "kind": "stream",
-          "label": "Twitch – Minecraft Dungeons II streams",
-          "url": "https://www.twitch.tv/directory/category/minecraft-dungeons-ii"
-        },
-        {
-          "kind": "stream",
-          "label": "TikTok – Minecraft Dungeons II LIVE",
-          "url": "https://www.tiktok.com/search/live?q=Minecraft%20Dungeons%20II"
-        },
-        {
-          "kind": "stream",
-          "label": "Twitch Drops inventory",
-          "url": "https://www.twitch.tv/drops/inventory"
-        },
-        {
-          "kind": "redeem",
-          "label": "Redeem code – minecraft.net/redeem",
-          "url": "https://www.minecraft.net/en-us/redeem"
-        },
-        {
-          "kind": "info",
-          "label": "Official announcement",
-          "url": "https://www.minecraft.net/en-us/article/minecraft-dungeons-ii-capes-promos"
-        }
-      ],
-      "sources": [
-        "mcnet-mcd2",
-        "mcnet-redeem",
-        "x-aurora",
-        "wiki-aurora"
-      ]
-    },
     {
       "id": "hero",
       "names": {
@@ -597,56 +496,6 @@
         "mcnet-exp-terms",
         "wiki-moonlight-cape",
         "wiki-moonlight-trail"
-      ]
-    },
-    {
-      "id": "twisted",
-      "names": {
-        "java": "Twisted Cape",
-        "bedrock": "Twisted Cape"
-      },
-      "editions": [
-        "java",
-        "bedrock"
-      ],
-      "category": "Pre-order bonus · Minecraft Dungeons II",
-      "released": "2026-06-07",
-      "texture": "24aafc451aa2cc34ddc7265211678585c0ef4da4d32edb75ecec1bd8b5408381",
-      "wiki": "Twisted_Cape",
-      "appearance": "The spinal column of the Twisted Warden. The elytra shows warden bones at the shoulders that fade into a sculk texture ending in hook-like curves.",
-      "windows": [
-        {
-          "role": "earn",
-          "label": "Pre-order Minecraft Dungeons II",
-          "end": "2026-09-29",
-          "dateOnly": true,
-          "exclusiveEnd": true
-        }
-      ],
-      "steps": [
-        "The cape only came with a <b>Minecraft Dungeons II pre-order</b>. You can't get it by buying the game now.",
-        "<b>Already pre-ordered but haven't claimed it?</b> Log into Dungeons II with your Microsoft account and confirm your pre-order items. Then log into Bedrock and/or Java on the same account.",
-        "If you pre-ordered a physical copy, first redeem the code in the box on your console's store (xbox.com/redeem, Nintendo eShop, or PlayStation Store). Then follow the step above."
-      ],
-      "editionNotes": {
-        "java": "Equip it in the Launcher or on your minecraft.net profile.",
-        "bedrock": "Equip it from Dressing Room → Capes."
-      },
-      "alerts": [
-        "Refunding Dungeons II removes the cape, and you can't get it back by buying the game again."
-      ],
-      "notes": [],
-      "links": [
-        {
-          "kind": "info",
-          "label": "Official announcement",
-          "url": "https://www.minecraft.net/en-us/article/minecraft-dungeons-ii-capes-promos"
-        }
-      ],
-      "sources": [
-        "mcnet-mcd2",
-        "bsky-refund",
-        "wiki-twisted"
       ]
     },
     {
